@@ -1,0 +1,116 @@
+
+.intro-screen {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding: var(--page-padding);
+  background: var(--color-bg);
+}
+
+.intro-screen__glow {
+  position: absolute;
+  width: min(70vw, 650px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.19),
+    rgba(124, 58, 237, 0.08) 45%,
+    transparent 70%
+  );
+  filter: blur(35px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.intro-screen__content {
+  width: 100%;
+  max-width: 1100px;
+  text-align: center;
+  animation: intro-reveal 900ms ease both;
+}
+
+.intro-screen__status,
+.intro-screen__access {
+  display: block;
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+}
+
+.intro-screen h1 {
+  margin: 2rem 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.intro-screen h1 span {
+  color: var(--color-primary);
+}
+
+.intro-screen p {
+  color: var(--color-text-muted);
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  line-height: 1.8;
+}
+
+.intro-screen__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.5rem 0;
+  padding: 1rem 2rem;
+  border: 1px solid rgba(196, 245, 106, 0.35);
+  border-radius: 100px;
+  background: rgba(196, 245, 106, 0.08);
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition:
+    background var(--transition-normal),
+    transform var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+.intro-screen__button:hover {
+  background: rgba(196, 245, 106, 0.16);
+  border-color: var(--color-accent);
+  transform: translateY(-3px);
+}
+
+.intro-screen__button:active {
+  transform: translateY(0);
+}
+
+.intro-screen__access {
+  color: #596174;
+  font-size: 0.6rem;
+}
+
+@keyframes intro-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen__content {
+    animation: none;
+  }
+}
