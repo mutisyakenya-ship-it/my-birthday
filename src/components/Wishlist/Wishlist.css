@@ -1,0 +1,400 @@
+/* Premium editorial birthday wishlist */
+.wishlist {
+  --wishlist-bg: #101216;
+  --wishlist-surface: #171a20;
+  --wishlist-surface-hover: #1c2028;
+  --wishlist-text: #f3f4f6;
+  --wishlist-muted: #a0a6b2;
+  --wishlist-line: rgba(255, 255, 255, 0.11);
+  --wishlist-blue: #4d8dff;
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1rem, 4vw, 3rem);
+  overflow: hidden;
+  background: var(--wishlist-bg);
+  color: var(--wishlist-text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.wishlist *,
+.wishlist *::before,
+.wishlist *::after {
+  box-sizing: border-box;
+}
+
+.wishlist__ambient {
+  display: none;
+}
+
+.wishlist__header {
+  position: relative;
+  width: min(100%, 760px);
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  text-align: left;
+  animation: wishlist-arrive 450ms ease both;
+}
+
+.wishlist__eyebrow {
+  display: inline-block;
+  margin: 0 0 1.15rem;
+  color: var(--wishlist-blue);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.wishlist__header h1 {
+  max-width: 700px;
+  margin: 0;
+  color: var(--wishlist-text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: clamp(2.5rem, 6.5vw, 5rem);
+  font-weight: 750;
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+}
+
+.wishlist__intro {
+  max-width: 560px;
+  margin: 1.25rem 0 0;
+  color: var(--wishlist-muted);
+  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+  line-height: 1.75;
+}
+
+.wishlist__classification {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  padding: 0;
+  border: 0;
+  color: #818997;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wishlist__classification span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--wishlist-blue);
+}
+
+.wishlist__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.wishlist__item {
+  min-width: 0;
+  animation: wishlist-arrive 450ms calc(35ms + var(--card-index, 0) * 35ms) ease both;
+}
+
+.wishlist__item:nth-child(1) { --card-index: 0; }
+.wishlist__item:nth-child(2) { --card-index: 1; }
+.wishlist__item:nth-child(3) { --card-index: 2; }
+.wishlist__item:nth-child(4) { --card-index: 3; }
+.wishlist__item:nth-child(5) { --card-index: 4; }
+.wishlist__item:nth-child(6) { --card-index: 5; }
+.wishlist__item:nth-child(7) { --card-index: 6; }
+.wishlist__item:nth-child(8) { --card-index: 7; }
+
+.wishlist__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 245px;
+  padding: 1.15rem;
+  overflow: hidden;
+  border: 1px solid var(--wishlist-line);
+  border-radius: 12px;
+  background: var(--wishlist-surface);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.wishlist__card::before,
+.wishlist__card::after {
+  display: none;
+}
+
+.wishlist__item:hover .wishlist__card {
+  transform: translateY(-3px);
+  border-color: rgba(77, 141, 255, 0.48);
+  background: var(--wishlist-surface-hover);
+}
+
+.wishlist__item--selected .wishlist__card {
+  border-color: var(--wishlist-blue);
+  background: #1a202b;
+}
+
+.wishlist__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--wishlist-line);
+  color: #858d9a;
+  font-size: 0.64rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wishlist__number {
+  color: var(--wishlist-blue);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.wishlist__artifact {
+  display: none;
+}
+
+.wishlist__name {
+  margin: 1.1rem 0 0;
+  color: var(--wishlist-text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.wishlist__description {
+  flex: 1;
+  margin: 0.65rem 0 1.2rem;
+  color: var(--wishlist-muted);
+  font-size: 0.83rem;
+  line-height: 1.65;
+}
+
+.wishlist__select,
+.wishlist__back,
+.wishlist__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(77, 141, 255, 0.55);
+  border-radius: 7px;
+  background: transparent;
+  color: #dce8ff;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  line-height: 1.35;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.wishlist__select {
+  width: 100%;
+  margin-top: auto;
+}
+
+.wishlist__select:hover,
+.wishlist__back:hover,
+.wishlist__close:hover {
+  transform: translateY(-1px);
+  border-color: var(--wishlist-blue);
+  background: rgba(77, 141, 255, 0.1);
+}
+
+.wishlist__item--selected .wishlist__select {
+  border-color: var(--wishlist-blue);
+  background: var(--wishlist-blue);
+  color: #fff;
+}
+
+.wishlist__select:focus-visible,
+.wishlist__back:focus-visible,
+.wishlist__close:focus-visible {
+  outline: 2px solid #a9c8ff;
+  outline-offset: 3px;
+}
+
+.wishlist__confirmation {
+  margin: 0.75rem 0 0;
+  color: #a9c8ff;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: center;
+  animation: wishlist-confirm 180ms ease both;
+}
+
+.wishlist__footer {
+  position: relative;
+  width: min(100%, 1120px);
+  margin: 2.5rem auto 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--wishlist-line);
+  text-align: center;
+}
+
+.wishlist__closing {
+  margin: 0;
+  color: #dce2ec;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+}
+
+.wishlist__thanks {
+  margin: 0.65rem 0 0;
+  color: #858d9a;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.wishlist__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.35rem;
+}
+
+.wishlist__back {
+  border-color: var(--wishlist-blue);
+  background: var(--wishlist-blue);
+  color: #fff;
+}
+
+.wishlist__back:hover {
+  border-color: #75a5ff;
+  background: #397de9;
+}
+
+.wishlist__close {
+  border-color: var(--wishlist-line);
+  background: transparent;
+  color: #b7bec9;
+}
+
+@keyframes wishlist-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wishlist-confirm {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1000px) {
+  .wishlist__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .wishlist {
+    padding: 2.75rem 1rem;
+  }
+
+  .wishlist__header {
+    margin-bottom: 2.25rem;
+  }
+
+  .wishlist__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .wishlist__card {
+    min-height: 235px;
+    padding: 0.95rem;
+  }
+
+  .wishlist__name {
+    font-size: 1rem;
+  }
+
+  .wishlist__description {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .wishlist {
+    padding: 2.25rem 1rem;
+  }
+
+  .wishlist__header h1 {
+    font-size: clamp(2.35rem, 12vw, 3.3rem);
+  }
+
+  .wishlist__grid {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .wishlist__card {
+    min-height: 0;
+    padding: 1rem;
+  }
+
+  .wishlist__name {
+    font-size: 1.08rem;
+  }
+
+  .wishlist__description {
+    margin-bottom: 1rem;
+  }
+
+  .wishlist__footer {
+    margin-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wishlist *,
+  .wishlist *::before,
+  .wishlist *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
