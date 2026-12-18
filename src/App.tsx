@@ -7,6 +7,7 @@ import MemoryWall from './components/MemoryWall/MemoryWall'
 import MysteryBox from './components/MysteryBox/MysteryBox'
 import Finale from './components/Finale/Finale'
 import AgeInvestigation from './components/AgeInvestigation/AgeInvestigation'
+import BirthdayCountdown from './components/BirthdayCountdown/BirthdayCountdown'
 import './App.css'
 
 function App() {
@@ -33,6 +34,7 @@ function App() {
           <MysteryBox />
           <Finale />
           <AgeInvestigation />
+          <BirthdayCountdown/>
           
         </>
       )}

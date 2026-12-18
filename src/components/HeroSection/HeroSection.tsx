@@ -1,4 +1,5 @@
 
+import { BirthdayCountdownTimer } from '../BirthdayCountdown/BirthdayCountdown'
 import './HeroSection.css'
 
 function HeroSection() {
@@ -23,6 +24,12 @@ function HeroSection() {
           <br />
           Think again. Something extraordinary is happening.
         </p>
+
+        <div className="birthday-hero__countdown-heading">
+          <span>THE COUNTDOWN IS ON</span>
+        </div>
+
+        <BirthdayCountdownTimer />
 
         <div className="birthday-hero__details">
           <span>AGE: CLASSIFIED</span>

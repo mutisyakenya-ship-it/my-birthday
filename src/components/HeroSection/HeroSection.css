@@ -89,12 +89,103 @@
   line-height: 1.8;
 }
 
+.birthday-hero__countdown-heading {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.birthday-hero__countdown-heading span {
+  color: #a6b2c9;
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.birthday-hero__countdown {
+  width: 100%;
+  max-width: 590px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.birthday-hero__countdown-unit {
+  min-width: 0;
+  padding: 17px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: #111722;
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.birthday-hero__countdown-unit:nth-child(1) {
+  background: linear-gradient(145deg, #102b50, #111827);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.birthday-hero__countdown-unit:nth-child(2) {
+  background: linear-gradient(145deg, #302052, #171426);
+  border-color: rgba(168, 85, 247, 0.35);
+}
+
+.birthday-hero__countdown-unit:nth-child(3) {
+  background: linear-gradient(145deg, #461d3d, #211522);
+  border-color: rgba(236, 72, 153, 0.35);
+}
+
+.birthday-hero__countdown-unit:nth-child(4) {
+  background: linear-gradient(145deg, #482719, #211a17);
+  border-color: rgba(249, 115, 22, 0.35);
+}
+
+.birthday-hero__countdown-unit strong {
+  font-family: var(--font-heading);
+  font-size: clamp(1.7rem, 4vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.birthday-hero__countdown-unit:nth-child(1) strong {
+  color: #60a5fa;
+}
+
+.birthday-hero__countdown-unit:nth-child(2) strong {
+  color: #c084fc;
+}
+
+.birthday-hero__countdown-unit:nth-child(3) strong {
+  color: #f472b6;
+}
+
+.birthday-hero__countdown-unit:nth-child(4) strong {
+  color: #fb923c;
+}
+
+.birthday-hero__countdown-unit span {
+  color: #b7c0d0;
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+}
+
+.birthday-hero__countdown-unit:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
 .birthday-hero__details {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 2.5rem;
+  margin-top: 2rem;
 }
 
 .birthday-hero__details span {
@@ -113,7 +204,7 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  margin-top: 4rem;
+  margin-top: 3rem;
   color: #68738a;
   font-size: 0.65rem;
   letter-spacing: 0.15em;
@@ -137,6 +228,25 @@
 }
 
 @media (max-width: 600px) {
+  .birthday-hero {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .birthday-hero__countdown {
+    gap: 7px;
+  }
+
+  .birthday-hero__countdown-unit {
+    padding: 14px 4px;
+    border-radius: 9px;
+  }
+
+  .birthday-hero__countdown-unit span {
+    font-size: 0.5rem;
+    letter-spacing: 0.06em;
+  }
+
   .birthday-hero__details {
     gap: 8px;
   }
@@ -147,12 +257,16 @@
   }
 
   .birthday-hero__scroll {
-    margin-top: 3rem;
+    margin-top: 2.5rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .birthday-hero__content {
     animation: none;
+  }
+
+  .birthday-hero__countdown-unit {
+    transition: none;
   }
 }

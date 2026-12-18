@@ -1,0 +1,309 @@
+
+.birthday-countdown {
+  --countdown-blue: #477fff;
+  --countdown-text: #f4f6fa;
+  --countdown-muted: #9ba5b5;
+
+  width: 100%;
+  padding: clamp(4rem, 8vw, 7rem) 1.25rem;
+  background: #0b0e13;
+  color: var(--countdown-text);
+  font-family: inherit;
+}
+
+.birthday-countdown *,
+.birthday-countdown *::before,
+.birthday-countdown *::after {
+  box-sizing: border-box;
+}
+
+.birthday-countdown__container {
+  width: min(100%, 1050px);
+  margin: 0 auto;
+}
+
+.birthday-countdown__heading {
+  max-width: 680px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.birthday-countdown__eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--countdown-blue);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+.birthday-countdown__heading h2 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.birthday-countdown__heading h2 span {
+  display: block;
+  color: var(--countdown-blue);
+}
+
+.birthday-countdown__heading p {
+  max-width: 500px;
+  margin: 1.2rem auto 0;
+  color: var(--countdown-muted);
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.birthday-countdown__timer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.6rem, 2vw, 1.2rem);
+  max-width: 780px;
+  margin: 0 auto 3rem;
+}
+
+.birthday-countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 145px;
+  padding: 1rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: #131821;
+}
+
+.birthday-countdown__unit strong {
+  color: var(--countdown-text);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.birthday-countdown__unit span {
+  margin-top: 0.8rem;
+  color: var(--countdown-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.birthday-countdown__event {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 2rem;
+  align-items: center;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: #121720;
+}
+
+.birthday-countdown__event-info > span {
+  color: var(--countdown-blue);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.birthday-countdown__event-info h3 {
+  margin: 0.8rem 0 0.4rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  letter-spacing: -0.035em;
+}
+
+.birthday-countdown__event-info p {
+  margin: 0;
+  color: var(--countdown-muted);
+  font-size: 0.85rem;
+}
+
+.birthday-countdown__calendar {
+  padding-left: 2rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.birthday-countdown__calendar > p {
+  margin: 0 0 1rem;
+  color: #c0c7d2;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.birthday-countdown__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.birthday-countdown__buttons a,
+.birthday-countdown__buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(71, 127, 255, 0.65);
+  border-radius: 7px;
+  background: transparent;
+  color: #e6edff;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.birthday-countdown__buttons a:first-child {
+  border-color: var(--countdown-blue);
+  background: var(--countdown-blue);
+  color: #fff;
+}
+
+.birthday-countdown__buttons a:hover,
+.birthday-countdown__buttons button:hover {
+  transform: translateY(-2px);
+  border-color: #8eafff;
+  background: rgba(71, 127, 255, 0.13);
+}
+
+.birthday-countdown__buttons a:first-child:hover {
+  background: #376de9;
+}
+
+.birthday-countdown__buttons a:focus-visible,
+.birthday-countdown__buttons button:focus-visible {
+  outline: 2px solid #a9c3ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .birthday-countdown {
+    padding: 4rem 1rem;
+  }
+
+  .birthday-countdown__heading {
+    margin-bottom: 2.2rem;
+  }
+
+  .birthday-countdown__unit {
+    min-height: 110px;
+  }
+
+  .birthday-countdown__event {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .birthday-countdown__calendar {
+    padding: 1.4rem 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .birthday-countdown__timer {
+    gap: 0.45rem;
+  }
+
+  .birthday-countdown__unit {
+    min-height: 95px;
+    padding: 0.7rem 0.2rem;
+  }
+
+  .birthday-countdown__unit strong {
+    font-size: 1.8rem;
+  }
+
+  .birthday-countdown__unit span {
+    font-size: 0.52rem;
+    letter-spacing: 0.09em;
+  }
+
+  .birthday-countdown__buttons {
+    flex-direction: column;
+  }
+
+  .birthday-countdown__buttons a,
+  .birthday-countdown__buttons button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-countdown *,
+  .birthday-countdown *::before,
+  .birthday-countdown *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+/* Colorful countdown units */
+
+.birthday-countdown__unit {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.birthday-countdown__unit:nth-child(1) {
+  background: linear-gradient(145deg, #102b50, #111827);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.birthday-countdown__unit:nth-child(2) {
+  background: linear-gradient(145deg, #302052, #171426);
+  border-color: rgba(168, 85, 247, 0.35);
+}
+
+.birthday-countdown__unit:nth-child(3) {
+  background: linear-gradient(145deg, #461d3d, #211522);
+  border-color: rgba(236, 72, 153, 0.35);
+}
+
+.birthday-countdown__unit:nth-child(4) {
+  background: linear-gradient(145deg, #482719, #211a17);
+  border-color: rgba(249, 115, 22, 0.35);
+}
+
+.birthday-countdown__unit:nth-child(1) strong {
+  color: #60a5fa;
+}
+
+.birthday-countdown__unit:nth-child(2) strong {
+  color: #c084fc;
+}
+
+.birthday-countdown__unit:nth-child(3) strong {
+  color: #f472b6;
+}
+
+.birthday-countdown__unit:nth-child(4) strong {
+  color: #fb923c;
+}
+
+.birthday-countdown__unit:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-countdown__unit {
+    transition: none;
+  }
+}
