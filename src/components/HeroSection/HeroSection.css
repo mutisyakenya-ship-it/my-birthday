@@ -10,11 +10,7 @@
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(
-      ellipse at 50% 45%,
-      rgba(37, 99, 235, 0.13),
-      transparent 55%
-    ),
+    radial-gradient(ellipse at 50% 45%, rgba(37, 99, 235, 0.13), transparent 55%),
     var(--color-bg);
 }
 
@@ -89,66 +85,81 @@
   line-height: 1.8;
 }
 
+/* Countdown heading */
 .birthday-hero__countdown-heading {
-  margin-top: 2rem;
-  margin-bottom: 1rem;
+  margin-top: 2.8rem;
+  margin-bottom: 1.2rem;
 }
 
 .birthday-hero__countdown-heading span {
   color: #a6b2c9;
   font-family: var(--font-heading);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
 }
 
+/* Countdown layout */
 .birthday-hero__countdown {
   width: 100%;
-  max-width: 590px;
+  max-width: 620px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
 }
 
+/* Countdown cards */
 .birthday-hero__countdown-unit {
+  position: relative;
   min-width: 0;
-  padding: 17px 8px;
+  padding: 23px 10px 19px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  gap: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
   background: #111722;
-  transition: transform 200ms ease, border-color 200ms ease;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .birthday-hero__countdown-unit:nth-child(1) {
-  background: linear-gradient(145deg, #102b50, #111827);
-  border-color: rgba(59, 130, 246, 0.35);
+  background: linear-gradient(145deg, #142e53, #101725 85%);
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.12);
 }
 
 .birthday-hero__countdown-unit:nth-child(2) {
-  background: linear-gradient(145deg, #302052, #171426);
-  border-color: rgba(168, 85, 247, 0.35);
+  background: linear-gradient(145deg, #34204f, #171426 85%);
+  border-color: rgba(168, 85, 247, 0.4);
+  box-shadow: 0 8px 30px rgba(147, 51, 234, 0.12);
 }
 
 .birthday-hero__countdown-unit:nth-child(3) {
-  background: linear-gradient(145deg, #461d3d, #211522);
-  border-color: rgba(236, 72, 153, 0.35);
+  background: linear-gradient(145deg, #481f3d, #211522 85%);
+  border-color: rgba(236, 72, 153, 0.4);
+  box-shadow: 0 8px 30px rgba(219, 39, 119, 0.12);
 }
 
 .birthday-hero__countdown-unit:nth-child(4) {
-  background: linear-gradient(145deg, #482719, #211a17);
-  border-color: rgba(249, 115, 22, 0.35);
+  background: linear-gradient(145deg, #492719, #211a17 85%);
+  border-color: rgba(249, 115, 22, 0.4);
+  box-shadow: 0 8px 30px rgba(234, 88, 12, 0.12);
 }
 
+/* Countdown numbers */
 .birthday-hero__countdown-unit strong {
   font-family: var(--font-heading);
-  font-size: clamp(1.7rem, 4vw, 2.7rem);
-  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
   line-height: 1;
+  letter-spacing: -0.06em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -169,15 +180,16 @@
 }
 
 .birthday-hero__countdown-unit span {
-  color: #b7c0d0;
+  color: rgba(255, 255, 255, 0.68);
   font-family: var(--font-heading);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
 }
 
 .birthday-hero__countdown-unit:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 .birthday-hero__details {
@@ -214,19 +226,16 @@
   color: var(--color-accent);
   font-size: 1.3rem;
 }
-
 @keyframes birthday-reveal {
   from {
     opacity: 0;
     transform: translateY(24px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-
 @media (max-width: 600px) {
   .birthday-hero {
     padding-top: 4rem;
@@ -238,8 +247,12 @@
   }
 
   .birthday-hero__countdown-unit {
-    padding: 14px 4px;
+    padding: 15px 4px;
     border-radius: 9px;
+  }
+
+  .birthday-hero__countdown-unit strong {
+    font-size: clamp(1.5rem, 7vw, 2rem);
   }
 
   .birthday-hero__countdown-unit span {

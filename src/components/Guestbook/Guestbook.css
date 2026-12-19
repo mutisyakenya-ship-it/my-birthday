@@ -1,0 +1,224 @@
+
+.guestbook {
+  position: relative;
+  width: 100%;
+  padding: clamp(5rem, 10vw, 9rem) var(--page-padding);
+  overflow: hidden;
+  background: #0b0e14;
+}
+
+.guestbook__container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.guestbook__header {
+  max-width: 680px;
+  margin-bottom: 3rem;
+}
+
+.guestbook__eyebrow {
+  color: #7da7ff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.guestbook__header h2 {
+  margin: 1.2rem 0;
+  color: #f4f6fb;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+}
+
+.guestbook__header h2 span {
+  display: block;
+  color: #7da7ff;
+}
+
+.guestbook__header > p {
+  max-width: 560px;
+  color: #929bad;
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+.guestbook__form {
+  max-width: 700px;
+  padding: clamp(1.3rem, 4vw, 2.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  background: #111722;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.guestbook__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1.5rem;
+}
+
+.guestbook__field label {
+  color: #e7ebf4;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.guestbook__field input,
+.guestbook__field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  outline: none;
+  background: #0b1019;
+  color: #f4f6fb;
+  font: inherit;
+  font-size: 0.92rem;
+  transition: border-color 180ms ease;
+}
+
+.guestbook__field input:focus,
+.guestbook__field textarea:focus {
+  border-color: #568bff;
+}
+
+.guestbook__field input::placeholder,
+.guestbook__field textarea::placeholder {
+  color: #687386;
+}
+
+.guestbook__field textarea {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.guestbook__counter {
+  align-self: flex-end;
+  color: #758096;
+  font-size: 0.72rem;
+}
+
+.guestbook__submit {
+  min-height: 48px;
+  padding: 0.9rem 1.5rem;
+  border: 0;
+  border-radius: 9px;
+  background: #477fff;
+  color: white;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.guestbook__submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #6192ff;
+}
+
+.guestbook__submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.guestbook__feedback {
+  margin-top: 1rem;
+  color: #91b5ff;
+  font-size: 0.85rem;
+}
+
+.guestbook__messages {
+  margin-top: 6rem;
+}
+
+.guestbook__messages-heading {
+  margin-bottom: 2rem;
+}
+
+.guestbook__messages-heading > span {
+  color: #7da7ff;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.guestbook__messages-heading h3 {
+  margin-top: 0.8rem;
+  color: #f4f6fb;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  letter-spacing: -0.04em;
+}
+
+.guestbook__empty {
+  padding: 2rem;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  color: #929bad;
+  text-align: center;
+}
+
+.guestbook__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.guestbook__card {
+  padding: 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 13px;
+  background: #111722;
+}
+
+.guestbook__card p {
+  margin: 0 0 1.5rem;
+  color: #cbd3e1;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.guestbook__card span {
+  color: #7da7ff;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+@media (max-width: 650px) {
+  .guestbook__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guestbook__messages {
+    margin-top: 4rem;
+  }
+
+  .guestbook__submit {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guestbook__field input,
+  .guestbook__field textarea,
+  .guestbook__submit {
+    transition: none;
+  }
+}
+.guestbook__timestamp {
+  display: block;
+  margin-top: 10px;
+  color: #a88486;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
