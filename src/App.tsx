@@ -3,11 +3,11 @@ import { useState, lazy, Suspense } from 'react'
 import IntroScreen from './components/IntroScreen/IntroScreen'
 import PageTransition from './components/PageTransition/PageTransition'
 import './App.css'
+import DeferredGuestbook from './components/Guestbook/DeferredGuestbook'
 import BirthdayCountdown from './components/BirthdayCountdown/BirthdayCountdown'
 import HeroSection from './components/HeroSection/HeroSection'
 const MemoryWall = lazy(() => import('./components/MemoryWall/MemoryWall'))
 const MysteryBox = lazy(() => import('./components/MysteryBox/MysteryBox'))
-const Guestbook = lazy(() => import('./components/Guestbook/Guestbook'))
 const Finale = lazy(() => import('./components/Finale/Finale'))
 const AgeInvestigation = lazy(
   () => import('./components/AgeInvestigation/AgeInvestigation'),
@@ -46,7 +46,7 @@ function App() {
           <HeroSection />
           <MemoryWall />
           <MysteryBox />
-          <Guestbook />
+          <DeferredGuestbook />
           <Finale />
           <AgeInvestigation />
           <BirthdayCountdown/>
