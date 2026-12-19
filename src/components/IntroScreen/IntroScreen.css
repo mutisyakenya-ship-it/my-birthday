@@ -7,21 +7,24 @@
   overflow: hidden;
   isolation: isolate;
   padding: var(--page-padding);
-  background: var(--color-bg);
+  background:
+    radial-gradient(ellipse at 18% 22%, rgba(255, 85, 119, 0.1), transparent 38%),
+    radial-gradient(ellipse at 82% 76%, rgba(167, 139, 250, 0.12), transparent 42%),
+    #100d20;
 }
 
 .intro-screen__glow {
   position: absolute;
-  width: min(70vw, 650px);
+  width: min(68vw, 620px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(37, 99, 235, 0.19),
-    rgba(124, 58, 237, 0.08) 45%,
+    rgba(255, 180, 92, 0.12),
+    rgba(167, 139, 250, 0.08) 38%,
+    rgba(255, 85, 119, 0.04) 56%,
     transparent 70%
   );
-  filter: blur(35px);
   z-index: -1;
   pointer-events: none;
 }
@@ -36,10 +39,14 @@
 .intro-screen__status,
 .intro-screen__access {
   display: block;
-  color: var(--color-accent);
+  color: #ffb45c;
   font-family: var(--font-heading);
   font-size: 0.7rem;
   letter-spacing: 0.22em;
+}
+
+.intro-screen__status {
+  color: #ff5577;
 }
 
 .intro-screen h1 {
@@ -49,15 +56,15 @@
   line-height: 1.08;
   letter-spacing: -0.06em;
   font-weight: 700;
-  color: var(--color-text);
+  color: #fff1df;
 }
 
 .intro-screen h1 span {
-  color: var(--color-primary);
+  color: #a78bfa;
 }
 
 .intro-screen p {
-  color: var(--color-text-muted);
+  color: #b8b1c9;
   font-size: clamp(0.9rem, 2vw, 1.1rem);
   line-height: 1.8;
 }
@@ -68,10 +75,10 @@
   gap: 1rem;
   margin: 2.5rem 0;
   padding: 1rem 2rem;
-  border: 1px solid rgba(196, 245, 106, 0.35);
+  border: 1px solid rgba(255, 180, 92, 0.55);
   border-radius: 100px;
-  background: rgba(196, 245, 106, 0.08);
-  color: var(--color-accent);
+  background: rgba(255, 180, 92, 0.08);
+  color: #ffb45c;
   font-family: var(--font-heading);
   font-size: 0.8rem;
   font-weight: 600;
@@ -83,9 +90,14 @@
 }
 
 .intro-screen__button:hover {
-  background: rgba(196, 245, 106, 0.16);
-  border-color: var(--color-accent);
+  background: rgba(255, 180, 92, 0.16);
+  border-color: #ffb45c;
   transform: translateY(-3px);
+}
+
+.intro-screen__button:focus-visible {
+  outline: 2px solid #fff1df;
+  outline-offset: 4px;
 }
 
 .intro-screen__button:active {
@@ -93,8 +105,14 @@
 }
 
 .intro-screen__access {
-  color: #596174;
-  font-size: 0.6rem;
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  border: 1px solid rgba(255, 85, 119, 0.48);
+  border-radius: 100px;
+  background: rgba(255, 85, 119, 0.1);
+  color: #fff1df;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
 }
 
 @keyframes intro-reveal {
