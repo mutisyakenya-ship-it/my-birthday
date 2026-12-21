@@ -31,7 +31,7 @@ function App() {
     const audio = audioRef.current
 
     if (audio) {
-      audio.volume = 0.15
+      audio.volume = 0.35
 
       audio.play()
         .then(() => setIsMusicPlaying(true))
