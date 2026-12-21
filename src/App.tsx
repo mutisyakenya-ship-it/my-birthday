@@ -27,19 +27,21 @@ function App() {
 
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
-  const handleEnter = () => {
-    const audio = audioRef.current
+ const handleEnter = () => {
+  const audio = audioRef.current
 
-    if (audio) {
-      audio.volume = 0.15
+  if (audio) {
+    audio.src = '/audio/birthday-deep-house.mp3'
+    audio.volume = 0.15
+    audio.load()
 
-      audio.play()
-        .then(() => setIsMusicPlaying(true))
-        .catch(() => setIsMusicPlaying(false))
-    }
-
-    setIsTransitioning(true)
+    audio.play()
+      .then(() => setIsMusicPlaying(true))
+      .catch(() => setIsMusicPlaying(false))
   }
+
+  setIsTransitioning(true)
+}
 
   const handleMusicToggle = () => {
     const audio = audioRef.current
