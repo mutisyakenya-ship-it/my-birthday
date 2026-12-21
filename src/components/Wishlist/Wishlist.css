@@ -1,8 +1,8 @@
 /* Premium editorial birthday wishlist */
 .wishlist {
-  --wishlist-bg: #101216;
+  --wishlist-bg: #241616;
   --wishlist-surface: #171a20;
-  --wishlist-surface-hover: #1c2028;
+  --wishlist-surface-hover: #23281c;
   --wishlist-text: #f3f4f6;
   --wishlist-muted: #a0a6b2;
   --wishlist-line: rgba(255, 255, 255, 0.11);

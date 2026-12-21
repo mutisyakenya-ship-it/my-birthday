@@ -25,11 +25,21 @@ function getTimeLeft(): TimeLeft {
 
 export function BirthdayCountdownTimer() {
   const [timeLeft, setTimeLeft] = useState(getTimeLeft)
+  const [isBirthday, setIsBirthday] = useState(
+  Date.now() >= BIRTHDAY_START.getTime() &&
+    Date.now() < BIRTHDAY_END.getTime(),
+)
 
   useEffect(() => {
     const interval = window.setInterval(() => {
-      setTimeLeft(getTimeLeft())
-    }, 1000)
+  const now = Date.now()
+
+  setTimeLeft(getTimeLeft())
+  setIsBirthday(
+    now >= BIRTHDAY_START.getTime() &&
+      now < BIRTHDAY_END.getTime(),
+  )
+}, 1000)
 
     return () => window.clearInterval(interval)
   }, [])
@@ -41,16 +51,25 @@ export function BirthdayCountdownTimer() {
     { label: 'SECONDS', value: timeLeft.seconds },
   ]
 
-  return (
-    <div className="birthday-hero__countdown">
-      {units.map((unit) => (
-        <div className="birthday-hero__countdown-unit" key={unit.label}>
-          <strong>{String(unit.value).padStart(2, '0')}</strong>
-          <span>{unit.label}</span>
-        </div>
-      ))}
-    </div>
-  )
+ return (
+  <>
+    {isBirthday ? (
+      <div className="birthday-celebration">
+        <h1>HAPPY BIRTHDAY, CHIEF!</h1>
+        <p>Today is all about you.</p>
+      </div>
+    ) : (
+      <div className="birthday-hero__countdown">
+        {units.map((unit) => (
+          <div className="birthday-hero__countdown-unit" key={unit.label}>
+            <strong>{String(unit.value).padStart(2, '0')}</strong>
+            <span>{unit.label}</span>
+          </div>
+        ))}
+      </div>
+    )}
+  </>
+)
 }
 
 function BirthdayCountdown() {
@@ -115,6 +134,7 @@ function BirthdayCountdown() {
             <span>THE SPECIAL DATE</span>
             <h3>December 24, 2026</h3>
             <p>All day · East Africa Time</p>
+            <BirthdayCountdownTimer/>
           </div>
 
           <div className="birthday-countdown__calendar">

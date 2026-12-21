@@ -1,4 +1,5 @@
-import { useState, lazy, Suspense } from 'react'
+
+import { useState, useRef, lazy, Suspense } from 'react'
 
 import IntroScreen from './components/IntroScreen/IntroScreen'
 import PageTransition from './components/PageTransition/PageTransition'
@@ -6,12 +7,15 @@ import './App.css'
 import DeferredGuestbook from './components/Guestbook/DeferredGuestbook'
 import BirthdayCountdown from './components/BirthdayCountdown/BirthdayCountdown'
 import HeroSection from './components/HeroSection/HeroSection'
+
 const MemoryWall = lazy(() => import('./components/MemoryWall/MemoryWall'))
 const MysteryBox = lazy(() => import('./components/MysteryBox/MysteryBox'))
 const Finale = lazy(() => import('./components/Finale/Finale'))
+
 const AgeInvestigation = lazy(
   () => import('./components/AgeInvestigation/AgeInvestigation'),
 )
+
 const AdminDashboard = lazy(
   () => import('./components/AdminDashboard/AdminDashboard'),
 )
@@ -19,9 +23,37 @@ const AdminDashboard = lazy(
 function App() {
   const [hasEntered, setHasEntered] = useState(false)
   const [isTransitioning, setIsTransitioning] = useState(false)
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false)
+
+  const audioRef = useRef<HTMLAudioElement | null>(null)
 
   const handleEnter = () => {
+    const audio = audioRef.current
+
+    if (audio) {
+      audio.volume = 0.15
+
+      audio.play()
+        .then(() => setIsMusicPlaying(true))
+        .catch(() => setIsMusicPlaying(false))
+    }
+
     setIsTransitioning(true)
+  }
+
+  const handleMusicToggle = () => {
+    const audio = audioRef.current
+
+    if (!audio) return
+
+    if (audio.paused) {
+      audio.play()
+        .then(() => setIsMusicPlaying(true))
+        .catch(() => setIsMusicPlaying(false))
+    } else {
+      audio.pause()
+      setIsMusicPlaying(false)
+    }
   }
 
   const handleTransitionComplete = () => {
@@ -39,6 +71,13 @@ function App() {
 
   return (
     <main className="birthday-app">
+      <audio
+        ref={audioRef}
+        src="/audio/birthday-deep-house.mp3"
+        loop
+        preload="none"
+      />
+
       {!hasEntered ? (
         <IntroScreen onEnter={handleEnter} />
       ) : (
@@ -49,8 +88,19 @@ function App() {
           <DeferredGuestbook />
           <Finale />
           <AgeInvestigation />
-          <BirthdayCountdown/>
+          <BirthdayCountdown />
         </Suspense>
+      )}
+
+      {hasEntered && (
+        <button
+          type="button"
+          className="music-toggle"
+          onClick={handleMusicToggle}
+          aria-label={isMusicPlaying ? 'Pause background music' : 'Play background music'}
+        >
+          {isMusicPlaying ? 'PAUSE MUSIC' : 'PLAY MUSIC'}
+        </button>
       )}
 
       <PageTransition
