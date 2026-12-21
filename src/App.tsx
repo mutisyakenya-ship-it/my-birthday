@@ -31,7 +31,7 @@ function App() {
     const audio = audioRef.current
 
     if (audio) {
-      audio.volume = 0.35
+      audio.volume = 0.15
 
       audio.play()
         .then(() => setIsMusicPlaying(true))
@@ -73,7 +73,6 @@ function App() {
     <main className="birthday-app">
       <audio
         ref={audioRef}
-        src="/audio/birthday-deep-house.mp3"
         loop
         preload="none"
       />
