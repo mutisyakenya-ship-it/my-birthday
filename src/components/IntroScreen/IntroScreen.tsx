@@ -15,7 +15,7 @@ function IntroScreen({ onEnter }: IntroScreenProps) {
           UNKNOWN TRANSMISSION
         </span>
 
-        <h1>
+        <h1> 
           THIS WASN'T SUPPOSED
           <br />
           TO BE FOUND<span>...</span>
